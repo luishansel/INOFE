@@ -225,6 +225,7 @@ set_time_limit (0);
                                     <li><a class="dropdown-item" href="gridFirmas.php">Firmas para constancia de alumno</a></li>
                                     <li><a class="dropdown-item" href="hrrCobros.php">Envío masivo de cobros</a></li>
                                     <li><a class="dropdown-item" href="gridDocCurso.php">Documentos obligatorios de los cursos</a></li>
+                                    <li><a class="dropdown-item" href="hrrConsecutivos.php">Consecutivos de los recibos</a></li>
                                 </ul>
                             </li>
 
