@@ -66,12 +66,12 @@ if (isset($_POST["asistenciaClase"]) and isset($_POST["moduloClase"]) and isset(
 	$mdHoraFin = $Fila["HORAFIN_020"];
 	
 	$msConsulta = "select CLASE_REL, FECHACLASE_130 as FECHA from KDSA130A where not exists(select ASISTENCIA_REL from KDSA140A where FECHA_140 = FECHACLASE_130 and KDSA140A.MODULO_REL = KDSA130A.MODULO_REL) and MODULO_REL = ?";
-	$mDatos = $m_cnx_MySQL->prepare($msConsulta);
-	$mDatos->execute([$msModulo]);
+	$mFecha = $m_cnx_MySQL->prepare($msConsulta);
+	$mFecha->execute([$msModulo]);
 	$primeraFecha = "";
-	while ($Fila = $mDatos->fetch())
+	while ($FilaFecha = $mFecha->fetch())
 	{
-		$fechaBD = date_create_from_format('Y-m-d', $Fila["FECHA"]);
+		$fechaBD = date_create_from_format('Y-m-d', $FilaFecha["FECHA"]);
 		$Valor = date_format($fechaBD, 'Y-m-d');
 		$Texto = date_format($fechaBD, 'd / m / Y');
 		$msResultado .= "<option value='" . $Valor . "'>" . $Texto . "</option>";
