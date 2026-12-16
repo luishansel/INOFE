@@ -88,7 +88,10 @@
 			$mnAbonado = $mnAbonado - $mnValor;
 			$mnAdeudado = $mnAdeudado + $mnValor;
 
-			$msConsulta = "update KDSA051A set PAGADO_051 = 0, ABONADO_051 = ?, ADEUDADO_051 = ? where COBRO_REL = ? and MATRICULA_REL = ?";
+			if ($mnAdeudado > 0)
+				$msConsulta = "update KDSA051A set PAGADO_051 = 0, ABONADO_051 = ?, ADEUDADO_051 = ? where COBRO_REL = ? and MATRICULA_REL = ?";
+			else
+				$msConsulta = "update KDSA051A set ABONADO_051 = ?, ADEUDADO_051 = ? where COBRO_REL = ? and MATRICULA_REL = ?";
 			$mAuxiliar = $m_cnx_MySQL->prepare($msConsulta);
 			$mAuxiliar->execute([$mnAbonado, $mnAdeudado, $msCobro, $msMatricula]);
 		}
