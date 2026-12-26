@@ -64,7 +64,8 @@ try
 				{
                     $Matricula = $Registro['matricula'];
                     $Asistencia = $Registro['estado'];
-                    $Justificacion = $Registro['justificacion'];
+                    //$Justificacion = $Registro['justificacion']; LHVG 20261226
+                    $Justificacion = '';
                     switch ($Asistencia)
                     {
                         case "Presente":
